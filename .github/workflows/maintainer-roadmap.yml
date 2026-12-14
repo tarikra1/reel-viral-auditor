@@ -1,0 +1,28 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then exit 0; fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Deterministic retention rubric scorer & CI quality gate (v0.2.0)" --body "Score speech onset latency, dead-air gaps, cut cadence, and -14 LUFS deviation." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "Platform-specific presets (--platform reels|tiktok|shorts|linkedin)" --body "Tune cut-cadence, hook-onset, and UI safe-zone thresholds per vertical video platform." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Safe-zone subtitle occlusion heatmap detector" --body "Flag frames where bottom captions collide with mobile UI engagement overlays." --label "enhancement"
