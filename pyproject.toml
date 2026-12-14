@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reel-viral-auditor"
-version = "0.1.0"
+version = "0.2.0"
 description = 'Empirical pre-publish short-form video diagnostic tool measuring hook onset delay, cut cadence, dead air, static shots, and EBU R128 loudness with mobile PNG scorecard generation.'
 readme = "README.md"
 license = {text = "MIT"}
